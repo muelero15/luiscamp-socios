@@ -293,14 +293,6 @@ fieldset{border:0;min-width:0}
               <select id="anio" aria-label="Año" autocomplete="bday-year"><option value="">Año</option></select>
             </div>
           </fieldset>
-          <div class="campo" data-campo="direccion">
-            <label for="direccion">Dirección</label>
-            <input type="text" id="direccion" name="direccion" autocomplete="street-address" maxlength="200" placeholder="Calle, número, localidad y código postal">
-          </div>
-          <div class="campo" data-campo="email">
-            <label for="email">Correo electrónico</label>
-            <input type="email" id="email" name="email" autocomplete="email" inputmode="email" maxlength="120">
-          </div>
         </div>
       </section>
 
@@ -491,8 +483,6 @@ fieldset{border:0;min-width:0}
     var dni = $('dni').value.replace(/[\s-]/g,'').toUpperCase();
     var tel = $('telefono').value.trim();
     var fecha = fechaValida($('dia').value, $('mes').value, $('anio').value);
-    var dir = $('direccion').value.trim();
-    var email = $('email').value.trim();
     var primero = null, hay = false;
     function fallo(campo, texto, el){ hay = true; marcar(campo, texto); if (!primero) primero = el; }
 
@@ -501,8 +491,6 @@ fieldset{border:0;min-width:0}
     if (!dniValido(dni)) fallo('dni', 'Revisa el DNI o NIE: debe llevar la letra final.', $('dni'));
     if (tel.replace(/\D/g,'').length < 9) fallo('telefono', 'Escribe un teléfono de 9 cifras.', $('telefono'));
     if (!fecha) fallo('fecha', 'Elige día, mes y año de nacimiento.', $('dia'));
-    if (dir.length < 3) fallo('direccion', 'Escribe tu dirección.', $('direccion'));
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) fallo('email', 'Revisa el correo electrónico.', $('email'));
     if (!capturaDataUrl) fallo('captura', 'Sube la captura del pago.', $('captura'));
     if (!$('consent').checked){ hay = true; $('msg-consent').hidden = false; if (!primero) primero = $('consent'); }
 
@@ -523,8 +511,8 @@ fieldset{border:0;min-width:0}
       },
       body: JSON.stringify({
         p_nombre: nombre, p_apellidos: apellidos, p_dni: dni,
-        p_fecha_nacimiento: fecha, p_direccion: dir, p_telefono: tel,
-        p_email: email, p_captura: capturaDataUrl
+        p_fecha_nacimiento: fecha, p_telefono: tel,
+        p_captura: capturaDataUrl
       })
     }).then(function(r){
       return r.json().catch(function(){ return null; }).then(function(d){ return {ok: r.ok, data: d}; });
